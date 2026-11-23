@@ -1,0 +1,17 @@
+package agh.po.symulator;
+
+public class Pozycja {
+    private double x;
+    private double y;
+
+    public void AktualizujPozycje(double deltaX, double deltaY){
+        x = deltaX;
+        y = deltaY;
+    }
+
+    public String getPozycja(){
+        return "Aktualna pozycja x: " + x + "y: " + y;
+    }
+
+
+}
