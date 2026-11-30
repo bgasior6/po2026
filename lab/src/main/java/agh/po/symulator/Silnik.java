@@ -12,6 +12,32 @@ public class Silnik extends Komponent{
         obroty = 0;
     }
 
+    public int getObroty() {
+        return obroty;
+    }
+
+    public void zwiekszObroty(){
+        if (obroty > 0) {
+            if (obroty + 300 <= maxObroty) {
+                obroty += 300;
+            }
+            else {
+                obroty = maxObroty;
+            }
+        }
+    }
+
+    public void zmniejszObroty(){
+        if (obroty > 0) {
+            if (obroty - 300 >= 700) {
+                obroty -= 300;
+            }
+            else {
+                obroty = 700;
+            }
+        }
+    }
+
     public Silnik(String name, int waga, float cena, int maxObroty){
         super(name, waga, cena);
         this.maxObroty = maxObroty;
