@@ -1,0 +1,46 @@
+@startuml
+skinparam actorStyle awesome
+autonumber
+
+title Przypadek użycia: Zaloguj się (Użytkownik)
+
+actor "Użytkownik" as User
+participant "WidokLogowania" as Widok
+participant "SerwisUzytkownikow" as Serwis
+participant "RepozytoriumUzytkownikow" as Repo
+entity "Plik JSON\n(users.json)" as Plik
+
+User -> Widok : otworzFormularzLogowania()
+activate Widok
+Widok --> User : wyswietlFormularzLogowania()
+
+User -> Widok : wprowadzDaneLogowania(login, haslo)
+
+Widok -> Serwis : zaloguj(login, haslo)
+activate Serwis
+
+Serwis -> Repo : pobierzUzytkownikow()
+activate Repo
+
+Repo -> Plik : odczytajDane()
+activate Plik
+Plik --> Repo : lista uzytkownikow (JSON)
+deactivate Plik
+
+Repo --> Serwis : listaUzytkownikow
+deactivate Repo
+
+Serwis -> Serwis : weryfikujDane(login, haslo)
+
+alt dane poprawne
+    Serwis --> Widok : wynik (sukces, rola)
+    Widok --> User : wyswietlPanelGlowny(rola)
+else błędny login lub hasło
+    Serwis --> Widok : wynik (błąd logowania)
+    Widok --> User : wyswietlKomunikatOBledzie()
+end
+
+deactivate Serwis
+deactivate Widok
+
+@enduml

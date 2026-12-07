@@ -19,6 +19,22 @@ public class Pozycja {
         this.y += deltaY;
     }
 
+    public void przemiesc(double dt, double V, Pozycja cel) {
+        if (cel != null || V <= 0) {
+            double odleglosc = Math.sqrt(Math.pow(cel.getX() - getX(), 2) + Math.pow(cel.getY() - getY(), 2));
+
+            if (odleglosc <= V * dt) {
+                aktualizujPozycje(cel.getX() - getX(), cel.getY() - getY());
+                return;
+            }
+
+            double dx = V * dt * (cel.getX() - getX()) /
+                    odleglosc;
+            double dy = V * dt * (cel.getY() - getY()) /
+                    odleglosc;
+            aktualizujPozycje(dx, dy);
+        }
+    }
     public double getX(){
         return x;
     }

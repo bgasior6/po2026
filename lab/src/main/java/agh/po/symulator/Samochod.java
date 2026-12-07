@@ -21,22 +21,6 @@ public class Samochod {
         return pozycja;
     }
 
-    public void przemiesc(double dt, double V, Pozycja cel) {
-        if (cel != null || V <= 0) {
-            double odleglosc = Math.sqrt(Math.pow(cel.getX() - pozycja.getX(), 2) + Math.pow(cel.getY() - pozycja.getY(), 2));
-
-            if (odleglosc <= V * dt) {
-                pozycja.aktualizujPozycje(cel.getX() - pozycja.getX(), cel.getY() - pozycja.getY());
-                return;
-            }
-
-            double dx = V * dt * (cel.getX() - pozycja.getX()) /
-                        odleglosc;
-            double dy = V * dt * (cel.getY() - pozycja.getY()) /
-                        odleglosc;
-            pozycja.aktualizujPozycje(dx, dy);
-        }
-    }
 
     public Samochod(Silnik silnik, SkrzyniaBiegow skrzynia){
         this.silnik = silnik;
