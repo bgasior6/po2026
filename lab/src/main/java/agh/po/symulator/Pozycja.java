@@ -20,11 +20,11 @@ public class Pozycja {
     }
 
     public void przemiesc(double dt, double V, Pozycja cel) {
-        if (cel != null || V <= 0) {
-            double odleglosc = Math.sqrt(Math.pow(cel.getX() - getX(), 2) + Math.pow(cel.getY() - getY(), 2));
+        if (cel != null) {
+            double odleglosc = Math.sqrt(Math.pow(cel.getX() - x, 2) + Math.pow(cel.getY() - y, 2));
 
             if (odleglosc <= V * dt) {
-                aktualizujPozycje(cel.getX() - getX(), cel.getY() - getY());
+                aktualizujPozycje(cel.getX() - x, cel.getY() - y);
                 return;
             }
 

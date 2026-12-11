@@ -4,6 +4,9 @@ public class Samochod {
     private Silnik silnik;
     private SkrzyniaBiegow skrzynia;
     private Pozycja pozycja;
+    private String model;
+    private String nr_rej;
+
     public void wlacz(){
         silnik.uruchom();
     }
@@ -14,13 +17,12 @@ public class Samochod {
     }
 
     public double obliczPredkosc(){
-        return silnik.getObroty() * skrzynia.getAktualnyBieg();
+        return silnik.getObroty() * skrzynia.zwrocPrzelozenie();
     }
 
     public Pozycja getPozycja() {
         return pozycja;
     }
-
 
     public Samochod(Silnik silnik, SkrzyniaBiegow skrzynia){
         this.silnik = silnik;

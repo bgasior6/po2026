@@ -42,6 +42,12 @@ public class SkrzyniaBiegow extends Komponent{
         return aktualnyBieg;
     }
 
+    public double zwrocPrzelozenie(){
+        if (aktualnyBieg == 0) {
+            return 0.0;
+        }
+        return 1.0 + (aktualnyBieg - 1) * 0.25;
+    }
 
     public SkrzyniaBiegow(String nazwa, int waga, float cena, int iloscBiegow, Sprzeglo sprzeglo){
         super(nazwa, waga, cena);
