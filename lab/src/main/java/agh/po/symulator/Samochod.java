@@ -6,6 +6,7 @@ public class Samochod {
     private Pozycja pozycja;
     private String model;
     private String nr_rej;
+    private Integer waga;
 
     public void wlacz(){
         silnik.uruchom();
@@ -16,7 +17,27 @@ public class Samochod {
         skrzynia.ustawBieg(0);
     }
 
-    public double obliczPredkosc(){
+    public Integer getWaga(){
+        return waga;
+    }
+
+    public String getModel(){
+        return model;
+    }
+
+    public String getNr_rej(){
+        return nr_rej;
+    }
+
+    public SkrzyniaBiegow getSkrzynia(){
+        return skrzynia;
+    }
+
+    public Silnik getSilnik(){
+        return silnik;
+    }
+
+    public double getPredkosc(){
         return silnik.getObroty() * skrzynia.zwrocPrzelozenie();
     }
 
@@ -24,7 +45,10 @@ public class Samochod {
         return pozycja;
     }
 
-    public Samochod(Silnik silnik, SkrzyniaBiegow skrzynia){
+    public Samochod(String model, String nr_rej, Integer waga, Silnik silnik, SkrzyniaBiegow skrzynia){
+        this.waga = waga;
+        this.model = model;
+        this.nr_rej = nr_rej;
         this.silnik = silnik;
         this.skrzynia = skrzynia;
         this.pozycja = new Pozycja();

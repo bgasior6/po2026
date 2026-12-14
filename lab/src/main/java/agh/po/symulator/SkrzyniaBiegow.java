@@ -10,6 +10,9 @@ public class SkrzyniaBiegow extends Komponent{
 
     Sprzeglo sprzeglo;
 
+    public Sprzeglo getSprzeglo(){
+        return sprzeglo;
+    }
     public void zwiekszBieg() throws Exception {
         if (!sprzeglo.getStanSprzegla()){
             throw new Exception("Nie można zmienic biegu bez sprzegla!");

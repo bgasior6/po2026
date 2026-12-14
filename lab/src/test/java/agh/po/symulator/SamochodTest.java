@@ -9,7 +9,7 @@ class SamochodTest {
         Sprzeglo sprzeglo = new Sprzeglo("sprzeglo1", 1, 1000);
         SkrzyniaBiegow skrzynia = new SkrzyniaBiegow("skrzynia1", 2, 500, 6, sprzeglo);
         Silnik silnik = new Silnik("silnik1", 500, 2600, 7800);
-        Samochod auto = new Samochod(silnik, skrzynia);
+        Samochod auto = new Samochod("Audi", "TLW20137", 2500, silnik, skrzynia);
 
         Pozycja cel = new Pozycja(30, 40);
         auto.getPozycja().przemiesc(1.0, 10.0, cel);
