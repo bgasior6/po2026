@@ -33,8 +33,14 @@ public class SamochodController {
         carComboBox.setItems(samochody);
         carComboBox.getSelectionModel().selectFirst();
         samochod = carComboBox.getSelectionModel().getSelectedItem();
+
+        carComboBox.setOnAction(event -> {
+            samochod = carComboBox.getSelectionModel().getSelectedItem();
+            refresh();
+        });
         refresh();
     }
+
 
     @FXML
     private TextField modelTextField;
